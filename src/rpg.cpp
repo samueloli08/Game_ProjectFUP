@@ -36,7 +36,7 @@ mobs gerarMob(string biomaAtual) {
 
     vector <mobs> lista;
 
-    // Floresta de Coníferas
+    // Floresta de Coniferas
     if (biomaAtual == "Floresta de Coniferas") {
         lista.push_back(mobs("Lobo", 6, 3));
         lista.push_back(mobs("Batedor Goblin", 5, 2));
@@ -50,7 +50,7 @@ mobs gerarMob(string biomaAtual) {
         lista.push_back(mobs("Elemental de Miragem", 40, 5));
     }
 
-    // Pântano Estagnado
+    // P?ntano Estagnado
     else if (biomaAtual == "Pantano Estagnado") {
         lista.push_back(mobs("Crocodilo do Lodo", 10, 4));
         lista.push_back(mobs("Verme das Sombras", 4, 2));
@@ -71,21 +71,21 @@ mobs gerarMob(string biomaAtual) {
         lista.push_back(mobs("Pantera das Sombras", 38, 6));
     }
 
-    // Tundra Ártica
+    // Tundra ?rtica
     else if (biomaAtual == "Tundra Artica") {
         lista.push_back(mobs("Urso Polar", 15, 5));
         lista.push_back(mobs("Espectro do Gelo", 10, 4));
         lista.push_back(mobs("Gigante de Gelo", 55, 10));
     }
 
-    // Planalto Vulcânico
+    // Planalto Vulc?nico
     else if (biomaAtual == "Planalto Vulcanico") {
         lista.push_back(mobs("Salamandra de Fogo", 12, 5));
         lista.push_back(mobs("Diabrete de Cinzas", 6, 4));
         lista.push_back(mobs("Wyvern de Magma", 50, 9));
     }
 
-    // Cânions Áridos
+    // C?nions ?ridos
     else if (biomaAtual == "Canions Aridos") {
         lista.push_back(mobs("Abutre Gigante", 8, 4));
         lista.push_back(mobs("Bandido das Rochas", 10, 3));
@@ -99,7 +99,7 @@ mobs gerarMob(string biomaAtual) {
         lista.push_back(mobs("Micelante Rei", 45, 6));
     }
 
-    // Arquipélago Flutuante
+    // Arquip?lago Flutuante
     else if (biomaAtual == "Arquipelago Flutuante") {
         lista.push_back(mobs("Arpia do Vento", 9, 4));
         lista.push_back(mobs("Elemental de Ar", 11, 5));
@@ -113,7 +113,7 @@ mobs gerarMob(string biomaAtual) {
         lista.push_back(mobs("Guardiao de Diamante", 55, 8));
     }
 
-    // Pântano de Alcatrão
+    // P?ntano de Alcatr?o
     else if (biomaAtual == "Pantano de Alcatrao") {
         lista.push_back(mobs("Bolha de Piche", 14, 3));
         lista.push_back(mobs("Zumbi de Petroleo", 10, 4));
@@ -127,7 +127,7 @@ mobs gerarMob(string biomaAtual) {
         lista.push_back(mobs("Ent de Obsidiana", 58, 9));
     }
 
-    // Planície de Ossos
+    // Plan?cie de Ossos
     else if (biomaAtual == "Planicie de Ossos") {
         lista.push_back(mobs("Guerreiro Esqueleto", 8, 4));
         lista.push_back(mobs("Carnical Faminto", 11, 5));
@@ -155,7 +155,7 @@ equips Equipamento(int classe) {
     if (classe == 1) {
         lista2.push_back(equips("Quebra-Cercos", 2));
         lista2.push_back(equips("Couraça do Bastião", 2));
-        lista2.push_back(equips("Lâmina do Juramento", 4));
+        lista2.push_back(equips("Lámina do Juramento", 4));
         lista2.push_back(equips("Escudo de Ferro-Negro", 2));
         lista2.push_back(equips("Manoplas de Impacto", 5));
     }
@@ -163,7 +163,7 @@ equips Equipamento(int classe) {
     else if (classe == 2) {
         lista2.push_back(equips("Cetro do Ápice Arcano", 2));
         lista2.push_back(equips( "Manto do Tecelão de Éter", 2));
-        lista2.push_back(equips("Grimório das Eras Perdidas", 4));
+        lista2.push_back(equips("Grimário das Eras Perdidas", 4));
         lista2.push_back(equips("Anel da Mente Aberta", 2));
         lista2.push_back(equips("Tiara de Vidro Estelar", 5));
     }
@@ -201,7 +201,7 @@ int main() {
     } else if (classe == 3) {
         cout << "Voce escolheu a classe Arqueiro!" << endl;
     } else {
-        cout << "Opção inválida!" << endl;
+        cout << "Opção invalida!" << endl;
     }
 
     cout << "Voce esta pronto para começar sua aventura, " << nome << "!" << endl;
@@ -217,7 +217,7 @@ int main() {
     int pontos = 0;
     int especialEquip = 0;
 
-    //Açoes da Rodada
+    //A?oes da Rodada
     int acao;
     string sair;
     string biomaAtual;
@@ -400,7 +400,7 @@ int main() {
                 cin >> acao;
                 
                 if (acao == 1) {
-                    cout << "A sua BATALHA com " << inimigo.nome << " será lendaria" << endl;
+                    cout << "A sua BATALHA com " << inimigo.nome << " ser? lendaria" << endl;
                     cout << "Pressione enter para continuar..." << endl;
                     cin.ignore();
                     cin.get();
@@ -436,7 +436,7 @@ int main() {
                         cout << "Pressione enter para continuar..." << endl;
                         cin.get();
 
-                        cout << "É parece que ele está irritado, CUIDADO!!" << endl;
+                        cout << "UHHHH parece que ele está irritado, CUIDADO!!" << endl;
                         vida -= inimigo.dano;
                         cout << "WHOOSH!" << endl;
                         if (vida > 0) {
