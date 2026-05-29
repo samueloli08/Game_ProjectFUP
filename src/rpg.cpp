@@ -212,8 +212,11 @@ int main() {
     //Pontos do personagem inicial
     int vida = 20;
     int poder = 1;
+    int precoPoder = 5;
     int locais = 0;
+    int precoLocais = 4;
     int equipamentos = 0;
+    int precoEquipamentos = 4;
     int pontos = 0;
     int especialEquip = 0;
 
@@ -233,7 +236,7 @@ int main() {
         cout << "Pressione enter para continuar..." << endl;
         cin.get();
 
-        if (contaRodadas > 1) {
+        if (contaRodadas > 1 && contaRodadas%2 == 0) {
         cout << "Você dencansou e recebeu 3 recuperadores. Escolha em que USAR:" << endl;
         cout << "|1| VIDA // |2| PODER // |3| PONTOS DE COMPRA" << endl;
         cin >> acao;
@@ -243,12 +246,15 @@ int main() {
             }
             if (acao == 2) {
                 poder += 3;
-                cout << "Sua vida agora é : " << poder << endl;
+                cout << "Seu poder agora é : " << poder << endl;
             }
             if (acao == 3) {
                 pontos += 3;
-                cout << "Sua vida agora é : " << pontos << endl;
+                cout << "Seus Pontos de Compra agora é : " << pontos << endl;
             }
+            cout << "Pressione enter para continuar..." << endl;
+            cin.ignore();
+            cin.get();
         }
 
         cout << "Jogue os dados para determinar seus PONTOS DE COMPRA" << endl;
@@ -265,9 +271,9 @@ int main() {
         cin.get();
 
         cout << "Escolha uma ação: " << endl;
-        cout << "1. Evoluir personagem - (são necessários 5 pontos - poder = " << poder << ")" << endl;
-        cout << "2. Explorar Bioma  - (são necessários 3 pontos - biomas descobertos = " << locais << ")" << endl;
-        cout << "3. Melhorar equipamento - (são necessários 4 pontos - equipamentos = " << equipamentos << ")" << endl;
+        cout << "1. Evoluir Personagem - (são necessários " << precoPoder << " pontos - poder = " << poder << ")" << endl;
+        cout << "2. Explorar Bioma  - (são necessários" << precoLocais << " pontos - biomas descobertos = " << locais << ")" << endl;
+        cout << "3. Melhorar Equipamento - (são necessários " << precoEquipamentos << " pontos - equipamentos = " << equipamentos << ")" << endl;
         cout << endl;
 
         cin >> acao;
@@ -275,16 +281,21 @@ int main() {
         if (acao == 1) {
             if (pontos >= 5) {
                 poder++;
+                precoPoder++;
                 pontos -= 5;
                 cout << "Voce evolui seu poder (poder atual '" << poder << ")" << endl;
                 cout << "Pressione enter para continuar..." << endl;
                 cin.ignore();
                 cin.get();
             }
+            else {
+                cout << "Pontos de Compra Insuficientes" << endl;
+            }
         }
         else if (acao == 2) {
             if (pontos >= 3) {
                 locais++;
+                precoLocais++;
                 pontos -= 3; 
                 int nsorteado = rand() % 14;
                 biomaAtual = ecossistema((nsorteado));
@@ -294,10 +305,14 @@ int main() {
                 cin.ignore();
                 cin.get();
             }
+            else {
+                cout << "Pontos de Compra Insuficientes" << endl;
+            }
         }
         else if (acao == 3) {
             if (pontos >= 4) {
                 equipamentos++;
+                precoEquipamentos++;
                 pontos -= 4;
                 if (classe == 1) {
                     equips equipAtual = Equipamento(classe);
@@ -330,12 +345,15 @@ int main() {
                     cin.get();
                 }
             }
+            else {
+                cout << "Pontos de Compra Insuficientes" << endl;
+            }
         }
 
         cout << "Seu status atual: " << endl;
         cout << " -- Vida = " << vida << " HP" <<  endl;
         cout << " -- Poder = " << poder << " PW" << endl;
-        cout << " -- Biomas = " << endl;
+        cout << " -- Biomas:" << endl;
         if (biomasDescobertos.size() < 1) {
             cout << " -> Nenhum Bioma" << endl;
         }
@@ -343,9 +361,9 @@ int main() {
             for (string nomes : biomasDescobertos) {
                 cout << " -> " << nomes << endl;
             }
-        }   
-        cout << " -- Equipamentos = " << endl;
-        if (equipDoPersonagem.size() < 0) {
+        }
+        cout << " -- Equipamentos:" << endl;
+        if (equipDoPersonagem.size() < 1) {
             cout << " -> Nenhum Equipamento" << endl;
         }
         else {
@@ -430,7 +448,18 @@ int main() {
                         }
                         else {
                             cout << "INCRÍVEL " << inimigo.nome << " FOI DERROTADO!!" << endl;
-                            break;
+                            cout << "Você finalizou a rodada!" << endl;
+                                cout << "Aperte enter para continuar OU Digite | x | para sair " << endl;
+                                
+                                cin.ignore();
+                                getline(cin, sair) ;
+                                if (sair == "x" || sair == "X") {
+                                    jogando = false;
+                                }
+                                else {
+                                    jogando = true;
+                                }
+                                break;
                         }
 
                         cout << "Pressione enter para continuar..." << endl;
