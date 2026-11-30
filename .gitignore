@@ -1,0 +1,10 @@
+# Binários e arquivos de build
+build/
+*.exe
+*.out
+*.o
+*.obj
+
+# Progresso salvo localmente
+*.sav
+savegame.sav
